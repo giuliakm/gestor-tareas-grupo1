@@ -50,7 +50,14 @@ void AgregarTarea(List<Tarea> lista)
         nombre = (Console.ReadLine() ?? "").Trim();
     }
 
-    lista.Add(new Tarea { Nombre = nombre });
+    Console.Write("Prioridad (1 = alta, 2 = media, 3 = baja): ");
+    int prioridad;
+    while (!int.TryParse(Console.ReadLine(), out prioridad) || prioridad < 1 || prioridad > 3)
+    {
+        Console.Write("Prioridad no válida. Escriba 1, 2 o 3: ");
+    }
+
+    lista.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
 }
 
 class Tarea
