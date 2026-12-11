@@ -64,9 +64,19 @@ void AgregarTarea(List<Tarea> lista)
 // Opción 3: pide el número de una tarea y la marca como hecha
 void MarcarHecha(List<Tarea> lista)
 {
+    if (lista.Count == 0)
+    {
+        Console.WriteLine("No hay tareas para marcar.");
+        return;
+    }
+
     var ordenadas = lista.OrderBy(t => t.Prioridad).ToList();
-    Console.Write("Número de la tarea a marcar: ");
-    int numero = int.Parse(Console.ReadLine() ?? "0");
+    Console.Write($"Número de la tarea a marcar (1 a {ordenadas.Count}): ");
+    int numero;
+    while (!int.TryParse(Console.ReadLine(), out numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.Write($"Número no válido. Escriba un número del 1 al {ordenadas.Count}: ");
+    }
     ordenadas[numero - 1].Hecha = true;
 }
 
