@@ -27,7 +27,7 @@ while (!salir)
             Console.WriteLine("Opción en desarrollo.");
             break;
         case "4":
-            Console.WriteLine("Opción en desarrollo.");
+            EliminarTarea(tareas);
             break;
         case "5":
             salir = true;
@@ -59,6 +59,15 @@ void AgregarTarea(List<Tarea> lista)
 
     lista.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {lista.Count}.");
+}
+
+// Opción 4: pide el número de una tarea y la elimina
+void EliminarTarea(List<Tarea> lista)
+{
+    var ordenadas = lista.OrderBy(t => t.Prioridad).ToList();
+    Console.Write("Número de la tarea a eliminar: ");
+    int numero = int.Parse(Console.ReadLine() ?? "0");
+    lista.Remove(ordenadas[numero - 1]);
 }
 
 class Tarea
