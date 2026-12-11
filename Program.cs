@@ -64,9 +64,10 @@ void AgregarTarea(List<Tarea> lista)
 // Opción 2: muestra las tareas de la lista
 void ListarTareas(List<Tarea> lista)
 {
-    for (int i = 0; i < lista.Count; i++)
+    var ordenadas = lista.OrderBy(t => t.Prioridad).ToList();
+    for (int i = 0; i < ordenadas.Count; i++)
     {
-        Console.WriteLine($"{i + 1}. {lista[i].Nombre} (prioridad {lista[i].Prioridad})");
+        Console.WriteLine($"{i + 1}. {ordenadas[i].Nombre} (prioridad {ordenadas[i].Prioridad})");
     }
 }
 
