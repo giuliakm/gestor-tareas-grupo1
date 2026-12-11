@@ -24,7 +24,7 @@ while (!salir)
             Console.WriteLine("Opción en desarrollo.");
             break;
         case "3":
-            Console.WriteLine("Opción en desarrollo.");
+            MarcarHecha(tareas);
             break;
         case "4":
             Console.WriteLine("Opción en desarrollo.");
@@ -59,6 +59,15 @@ void AgregarTarea(List<Tarea> lista)
 
     lista.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {lista.Count}.");
+}
+
+// Opción 3: pide el número de una tarea y la marca como hecha
+void MarcarHecha(List<Tarea> lista)
+{
+    var ordenadas = lista.OrderBy(t => t.Prioridad).ToList();
+    Console.Write("Número de la tarea a marcar: ");
+    int numero = int.Parse(Console.ReadLine() ?? "0");
+    ordenadas[numero - 1].Hecha = true;
 }
 
 class Tarea
