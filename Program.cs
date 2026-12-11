@@ -77,7 +77,19 @@ void EliminarTarea(List<Tarea> lista)
     {
         Console.Write($"Número no válido. Escriba un número del 1 al {ordenadas.Count}: ");
     }
-    lista.Remove(ordenadas[numero - 1]);
+
+    Tarea tarea = ordenadas[numero - 1];
+    Console.Write($"¿Seguro que desea eliminar \"{tarea.Nombre}\"? (s/n): ");
+    string respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
+    if (respuesta == "s")
+    {
+        lista.Remove(tarea);
+        Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada. Quedan {lista.Count} tareas.");
+    }
+    else
+    {
+        Console.WriteLine("No se eliminó ninguna tarea.");
+    }
 }
 
 class Tarea
