@@ -77,7 +77,15 @@ void MarcarHecha(List<Tarea> lista)
     {
         Console.Write($"Número no válido. Escriba un número del 1 al {ordenadas.Count}: ");
     }
-    ordenadas[numero - 1].Hecha = true;
+
+    Tarea tarea = ordenadas[numero - 1];
+    if (tarea.Hecha)
+    {
+        Console.WriteLine($"La tarea \"{tarea.Nombre}\" ya estaba marcada como hecha.");
+        return;
+    }
+    tarea.Hecha = true;
+    Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
 }
 
 class Tarea
