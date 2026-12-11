@@ -21,7 +21,7 @@ while (!salir)
             AgregarTarea(tareas);
             break;
         case "2":
-            Console.WriteLine("Opción en desarrollo.");
+            ListarTareas(tareas);
             break;
         case "3":
             Console.WriteLine("Opción en desarrollo.");
@@ -59,6 +59,15 @@ void AgregarTarea(List<Tarea> lista)
 
     lista.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
     Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {lista.Count}.");
+}
+
+// Opción 2: muestra las tareas de la lista
+void ListarTareas(List<Tarea> lista)
+{
+    for (int i = 0; i < lista.Count; i++)
+    {
+        Console.WriteLine($"{i + 1}. {lista[i].Nombre} (prioridad {lista[i].Prioridad})");
+    }
 }
 
 class Tarea
