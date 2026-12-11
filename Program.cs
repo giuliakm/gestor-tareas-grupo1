@@ -58,6 +58,7 @@ void AgregarTarea(List<Tarea> lista)
     }
 
     lista.Add(new Tarea { Nombre = nombre, Prioridad = prioridad });
+    Console.WriteLine($"Tarea \"{nombre}\" agregada con prioridad {prioridad}. Total de tareas: {lista.Count}.");
 }
 
 class Tarea
