@@ -18,7 +18,7 @@ while (!salir)
     switch (opcion)
     {
         case "1":
-            Console.WriteLine("Opción en desarrollo.");
+            AgregarTarea(tareas);
             break;
         case "2":
             Console.WriteLine("Opción en desarrollo.");
@@ -37,6 +37,20 @@ while (!salir)
             Console.WriteLine("Opción no válida.");
             break;
     }
+}
+
+// Opción 1: pide los datos de una tarea y la agrega a la lista
+void AgregarTarea(List<Tarea> lista)
+{
+    Console.Write("Nombre de la tarea: ");
+    string nombre = (Console.ReadLine() ?? "").Trim();
+    while (nombre == "")
+    {
+        Console.Write("El nombre no puede estar vacío. Nombre de la tarea: ");
+        nombre = (Console.ReadLine() ?? "").Trim();
+    }
+
+    lista.Add(new Tarea { Nombre = nombre });
 }
 
 class Tarea
