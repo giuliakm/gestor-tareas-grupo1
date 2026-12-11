@@ -27,7 +27,7 @@ while (!salir)
             MarcarHecha(tareas);
             break;
         case "4":
-            Console.WriteLine("Opción en desarrollo.");
+            EliminarTarea(tareas);
             break;
         case "5":
             salir = true;
@@ -104,6 +104,37 @@ void MarcarHecha(List<Tarea> lista)
     }
     tarea.Hecha = true;
     Console.WriteLine($"Tarea \"{tarea.Nombre}\" marcada como hecha.");
+}
+
+// Opción 4: pide el número de una tarea y la elimina
+void EliminarTarea(List<Tarea> lista)
+{
+    if (lista.Count == 0)
+    {
+        Console.WriteLine("No hay tareas para eliminar.");
+        return;
+    }
+
+    var ordenadas = lista.OrderBy(t => t.Prioridad).ToList();
+    Console.Write($"Número de la tarea a eliminar (1 a {ordenadas.Count}): ");
+    int numero;
+    while (!int.TryParse(Console.ReadLine(), out numero) || numero < 1 || numero > ordenadas.Count)
+    {
+        Console.Write($"Número no válido. Escriba un número del 1 al {ordenadas.Count}: ");
+    }
+
+    Tarea tarea = ordenadas[numero - 1];
+    Console.Write($"¿Seguro que desea eliminar \"{tarea.Nombre}\"? (s/n): ");
+    string respuesta = (Console.ReadLine() ?? "").Trim().ToLower();
+    if (respuesta == "s")
+    {
+        lista.Remove(tarea);
+        Console.WriteLine($"Tarea \"{tarea.Nombre}\" eliminada. Quedan {lista.Count} tareas.");
+    }
+    else
+    {
+        Console.WriteLine("No se eliminó ninguna tarea.");
+    }
 }
 
 class Tarea
